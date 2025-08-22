@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automation · Docs</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="container">
+
+<div class="header">
+  <div class="brand">Chase Patterson — Networking & Homelab Engineer</div>
+  <div class="nav">
+    <a href="/index.html">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/docs/networking.html">Docs</a>
+    <a href="/configs/switch-lab-sw1.txt">Configs</a>
+  </div>
+</div>
+
+<section class="hero">
+  <h1>Monitoring & Automation</h1>
+  <div class="card">
+    <h3>UPS with NUT</h3>
+    <ol>
+      <li>Install NUT on Raspberry Pi; configure driver and upsd.</li>
+      <li>Test reading of UPS status and battery runtime.</li>
+      <li>Use upssched to run shutdown script on onbatt event.</li>
+    </ol>
+    <h3>Shutdown Script</h3>
+    <pre class="code"><code>#!/usr/bin/env bash
+# notify users, stop game servers, shutdown VMs
+qm shutdown 105 --timeout 120 || true
+qm shutdown 106 --timeout 120 || true
+/sbin/shutdown -h now</code></pre>
+    <h3>WOL Relay</h3>
+    <p>Run a small script on the Pi in VLAN10 to wake Proxmox after power is restored.</p>
+  </div>
+</section>
+<div class='footer'>© 2025 Chase Patterson · <span class='kv'>Email: <a href='mailto:chasepatterson027@gmail.com'>chasepatterson027@gmail.com</a> · Phone: 814-746-6902</span></div>
+</div></body></html>

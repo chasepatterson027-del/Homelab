@@ -1,0 +1,49 @@
+
+! Cisco WS-C2960S-48FPS-L v03 - LAB-SW1
+hostname LAB-SW1
+no ip domain-lookup
+enable secret <SET-YOUR-ENABLE-PASSWORD>
+
+ip domain-name homelab.local
+crypto key generate rsa modulus 2048
+username admin secret <SET-YOUR-ADMIN-PASSWORD>
+line vty 0 4
+ login local
+ transport input ssh
+
+vlan 10
+ name MainLAN
+vlan 20
+ name DMZ
+vlan 30
+ name CompanyLab
+vlan 40
+ name Misc1
+vlan 50
+ name Misc2
+
+interface GigabitEthernet1/0/1
+ description Trunk-to-SonicWall
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,50
+ spanning-tree portfast trunk
+
+interface GigabitEthernet1/0/2
+ description Trunk-to-Proxmox
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,50
+ spanning-tree portfast trunk
+
+interface range GigabitEthernet1/0/3-7
+ description MainLAN-Devices
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+
+interface range GigabitEthernet1/0/8-12
+ description CompanyLab-Devices
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+
+end

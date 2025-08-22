@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proxmox · Docs</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="container">
+
+<div class="header">
+  <div class="brand">Chase Patterson — Networking & Homelab Engineer</div>
+  <div class="nav">
+    <a href="/index.html">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/docs/networking.html">Docs</a>
+    <a href="/configs/switch-lab-sw1.txt">Configs</a>
+  </div>
+</div>
+
+<section class="hero">
+  <h1>Proxmox VE — Host Setup</h1>
+  <div class="card">
+    <h3>Networking</h3>
+    <p>Use a trunked bridge (<code>vmbr0</code>) on the NIC connected to Gi1/0/2. Host management IP can be untagged on VLAN10 or tagged as <code>vmbr0.10</code>.</p>
+    <pre class="code"><code>auto enp3s0
+iface enp3s0 inet manual
+
+auto vmbr0
+iface vmbr0 inet static
+  address 192.168.0.10/24
+  gateway 192.168.0.1
+  bridge-ports enp3s0</code></pre>
+    <h3>GPU Passthrough</h3>
+    <ol>
+      <li>Enable IOMMU in GRUB (<code>intel_iommu=on</code> or <code>amd_iommu=on</code>) and reboot.</li>
+      <li>Blacklist <code>nouveau</code> and bind GPU to <code>vfio-pci</code>.</li>
+      <li>Add GPU to VM via Proxmox GUI (Hardware → Add → PCI Device).</li>
+    </ol>
+    <h3>Wake-on-LAN (WOL)</h3>
+    <ol>
+      <li>Enable WOL in BIOS.</li>
+      <li>Enable on host NIC: <code>ethtool -s enp3s0 wol g</code>.</li>
+      <li>Persist via <code>/etc/network/interfaces</code> (post-up ethtool line).</li>
+      <li>Use a WOL relay on same VLAN if sending from different VLAN.</li>
+    </ol>
+  </div>
+</section>
+<div class='footer'>© 2025 Chase Patterson · <span class='kv'>Email: <a href='mailto:chasepatterson027@gmail.com'>chasepatterson027@gmail.com</a> · Phone: 814-746-6902</span></div>
+</div></body></html>

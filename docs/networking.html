@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking & Firewall · Docs</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="container">
+
+<div class="header">
+  <div class="brand">Chase Patterson — Networking & Homelab Engineer</div>
+  <div class="nav">
+    <a href="/index.html">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/docs/networking.html">Docs</a>
+    <a href="/configs/switch-lab-sw1.txt">Configs</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div>
+    <h1>Networking & Firewall</h1>
+    <p class="lead">Design, VLANs, trunking, and SonicWall configuration notes.</p>
+    <div class="card">
+      <h3>VLAN Plan</h3>
+      <table class="table"><tr><th>VLAN</th><th>Name</th><th>Subnet</th><th>Gateway</th></tr>
+      <tr><td>10</td><td>MainLAN</td><td>192.168.0.0/24</td><td>192.168.0.1</td></tr>
+      <tr><td>20</td><td>DMZ</td><td>192.168.1.0/24</td><td>192.168.1.1</td></tr>
+      <tr><td>30</td><td>CompanyLab</td><td>192.168.2.0/24</td><td>192.168.2.1</td></tr>
+      <tr><td>40</td><td>Misc1</td><td>192.168.3.0/24</td><td>192.168.3.1</td></tr>
+      <tr><td>50</td><td>Misc2</td><td>192.168.4.0/24</td><td>192.168.4.1</td></tr>
+      </table>
+      <h3>Physical Port Map</h3>
+      <ul>
+        <li><strong>Gi1/0/1</strong> — Trunk to SonicWall (all VLANs)</li>
+        <li><strong>Gi1/0/2</strong> — Trunk to Proxmox NIC (all VLANs)</li>
+        <li><strong>Gi1/0/3–7</strong> — Access VLAN10 (MainLAN)</li>
+        <li><strong>Gi1/0/8–12</strong> — Access VLAN30 (CompanyLab)</li>
+      </ul>
+      <h3>SonciWall Steps (summary)</h3>
+      <ol>
+        <li>Network → Interfaces → Add Virtual Interface (X0:V10..V50) — set IPs per table.</li>
+        <li>Network → DHCP Server — add dynamic scopes for each VLAN.</li>
+        <li>Firewall → Access Rules — allow/deny per policy (LAN→DMZ, block DMZ→LAN).</li>
+        <li>NAT → configure inbound rules for DMZ services.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<div class='footer'>© 2025 Chase Patterson · <span class='kv'>Email: <a href='mailto:chasepatterson027@gmail.com'>chasepatterson027@gmail.com</a> · Phone: 814-746-6902</span></div>
+</div></body></html>

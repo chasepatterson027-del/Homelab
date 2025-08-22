@@ -1,0 +1,5 @@
+
+Pi-hole notes:
+- Deploy as VM or LXC with static IP on VLAN10.
+- Point DHCP DNS options to Pi-hole.
+- Consider HA with a second Pi-hole instance.

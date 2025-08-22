@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switch · Docs</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="container">
+
+<div class="header">
+  <div class="brand">Chase Patterson — Networking & Homelab Engineer</div>
+  <div class="nav">
+    <a href="/index.html">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/docs/networking.html">Docs</a>
+    <a href="/configs/switch-lab-sw1.txt">Configs</a>
+  </div>
+</div>
+
+<section class="hero">
+  <h1>Cisco WS-C2960S-48FPS-L v03 — LAB-SW1</h1>
+  <p class="lead">Final switch config and step-by-step setup for the rack.</p>
+  <div class="card">
+    <h3>Quick CLI Steps</h3>
+    <ol>
+      <li>Connect console cable, open terminal 115200 8N1.</li>
+      <li>Erase config if starting fresh: <code>erase startup-config</code> & <code>reload</code>.</li>
+      <li>Enter global config: <code>conf t</code> and paste the config from <a href="/configs/switch-lab-sw1.txt">configs/switch-lab-sw1.txt</a>.</li>
+      <li>Set secrets and save: <code>wr</code>.</li>
+      <li>Verify: <code>show vlan brief</code>, <code>show interfaces trunk</code>.</li>
+    </ol>
+    <h3>Security</h3>
+    <p>Limit VTY access to management hosts, use strong enable secret, and backup config after changes.</p>
+  </div>
+</section>
+<div class='footer'>© 2025 Chase Patterson · <span class='kv'>Email: <a href='mailto:chasepatterson027@gmail.com'>chasepatterson027@gmail.com</a> · Phone: 814-746-6902</span></div></div></body></html>

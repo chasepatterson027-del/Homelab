@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting · Docs</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="container">
+
+<div class="header">
+  <div class="brand">Chase Patterson — Networking & Homelab Engineer</div>
+  <div class="nav">
+    <a href="/index.html">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/docs/networking.html">Docs</a>
+    <a href="/configs/switch-lab-sw1.txt">Configs</a>
+  </div>
+</div>
+
+<section class="hero">
+  <h1>Troubleshooting</h1>
+  <div class="card">
+    <h3>VLAN Mismatch</h3>
+    <p>Check trunk allowed vlans, native VLAN, and VM VLAN tag settings. Use <code>tcpdump -i vmbr0</code> on Proxmox to inspect tags.</p>
+    <h3>Plex Transcoding Issues</h3>
+    <p>Verify GPU binding and permissions; check Plex logs for hw transcoding errors.</p>
+    <h3>WOL Not Working</h3>
+    <ol>
+      <li>Confirm BIOS WOL enabled.</li>
+      <li>Confirm NIC supports WOL: <code>ethtool enp3s0</code>.</li>
+      <li>Enable WOL and persist via /etc/network/interfaces.</li>
+      <li>Use a WOL relay on same VLAN if sending from another VLAN.</li>
+    </ol>
+  </div>
+</section>
+<div class='footer'>© 2025 Chase Patterson · <span class='kv'>Email: <a href='mailto:chasepatterson027@gmail.com'>chasepatterson027@gmail.com</a> · Phone: 814-746-6902</span></div>
+</div></body></html>
